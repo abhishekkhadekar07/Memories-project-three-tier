@@ -1,0 +1,48 @@
+services:
+  mongo:
+    image: mongo:6
+    container_name: memories-mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    networks:
+      - memories-network
+
+  server:
+    build:
+      context: ./server
+    container_name: memories-server
+    ports:
+      - "5000:5000"
+    environment:
+      PORT: 5000
+      CONNECTION_URL: mongodb://mongo:27017/memoriesposts
+    depends_on:
+      - mongo
+    networks:
+      - memories-network
+
+  client:
+    build:
+      context: ./client
+    container_name: memories-client
+    stdin_open: true
+    tty: true
+    ports:
+      - "3000:3000"
+    environment:
+      HOST: 0.0.0.0
+      CHOKIDAR_USEPOLLING: "true"
+      REACT_APP_API_URL: http://localhost:5000
+    depends_on:
+      - server
+    networks:
+      - memories-network
+
+networks:
+  memories-network:
+    driver: bridge
+
+volumes:
+  mongo-data:
