@@ -33,8 +33,9 @@ services:
       - "3000:3000"
     environment:
       HOST: 0.0.0.0
-      CHOKIDAR_USEPOLLING: "true"
-      REACT_APP_API_URL: http://35.92.158.92:5000
+      CHOKIDAR_USEPOLLING: "true" 
+      # this ip will get changed so change ip when start project
+      REACT_APP_API_URL: http://localhost:5000 || http://35.92.158.92:5000 
     depends_on:
       - server
     networks:
