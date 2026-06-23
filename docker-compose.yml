@@ -34,7 +34,7 @@ services:
     environment:
       HOST: 0.0.0.0
       CHOKIDAR_USEPOLLING: "true"
-      REACT_APP_API_URL: http://35.92.158.92:5000/posts
+      REACT_APP_API_URL: http://35.92.158.92:5000
     depends_on:
       - server
     networks:
